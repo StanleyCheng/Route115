@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Hong Kong route 115 cross-harbour bus map with live KMB and Citybus arrival predictions.">
+<title>115 · Harbour Bus Live</title><link rel="stylesheet" href="leaflet.css"><link rel="stylesheet" href="style.css">
+<script defer src="leaflet.js"></script><script defer src="route-data.js"></script><script defer src="eta-model.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="mast"><div class="mark" aria-hidden="true">⇄</div><div><strong>HARBOUR BUS</strong><small>HONG KONG TRANSIT · 香港巴士</small></div></div><span class="prototype">LIVE PROTOTYPE</span></header>
+<main>
+<section class="intro"><div class="routeNo">115</div><div><p class="eyebrow">CROSS-HARBOUR ROUTE</p><h1>Kowloon City Ferry <span>↔</span> Central</h1><p class="sub">九龍城碼頭 ↔ 中環（港澳碼頭）</p></div></section>
+<section class="controls" aria-label="Map filters">
+<div class="control"><span id="dirLabel">Direction</span><div class="segments" role="group" aria-labelledby="dirLabel"><button data-dir="both" aria-pressed="true">Both directions</button><button data-dir="central" aria-pressed="false">To Central</button><button data-dir="kowloon" aria-pressed="false">To Kowloon City</button></div></div>
+<button id="stopToggle" class="stopToggle" aria-pressed="true">Stop labels: on</button>
+</section>
+<div class="workbench">
+<section class="mapCard" aria-label="Route 115 interactive map"><div id="map"></div><button id="fit" class="fit">Fit route</button><div class="mapSummary" id="fleet" aria-live="polite">Checking both operators…</div><div class="legend"><i></i><span>Route</span><b></b><span>Stop</span><em class="key kmb"></em><span>KMB</span><em class="key ctb"></em><span>Citybus</span></div></section>
+<aside class="panel" aria-label="Stops and arrivals">
+<div class="detail"><div class="detailTop"><p class="eyebrow">NEXT ARRIVALS</p><button id="refresh" title="Refresh arrivals">Refresh</button></div><h2 id="stopName"></h2><p id="stopZh" class="sub" lang="zh-Hant"></p><div id="arrivals" class="arrivals" aria-live="polite"></div><p id="status" class="status"></p></div>
+<div class="stopHead"><h3>Stops in order</h3><span id="facts"></span></div><ol id="stops"></ol>
+</aside>
+</div>
+<footer><p><strong>Bus icons are estimates, not GPS.</strong> The map links nearby stop ETAs to estimate buses across the route. It can miss or miscount vehicles when predictions are missing, late or ambiguous. Timetable-only arrivals are not plotted. Times are Hong Kong time.</p>
+<p>Sources: <a href="https://data.gov.hk/en-data/dataset/hk-td-tis_21-etakmb">KMB</a> · <a href="https://data.gov.hk/en-data/dataset/ctb-eta-transport-realtime-eta">Citybus</a> · <a href="https://data.gov.hk/en-data/dataset/hk-td-tis_23-routes-fares-geojson/resource/e9900c0d-bfb3-4a33-a2c7-8e3fdf301798">Transport Department</a></p></footer>
+</main>
+</body></html>
